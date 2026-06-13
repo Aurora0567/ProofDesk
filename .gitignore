@@ -11,3 +11,6 @@ npm-debug.log*
 __pycache__/
 *.pyc
 .DS_Store
+backend/*.docx
+backend/outputs/*
+!backend/outputs/README_placeholder.md
