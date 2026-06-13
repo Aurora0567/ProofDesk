@@ -1,0 +1,309 @@
+{
+  "project_name": "Aave",
+  "category": "DeFi lending and borrowing protocol",
+  "official_website": "https://aave.com/",
+  "docs_url": "https://aave.com/docs",
+  "short_description": "Aave is an open-source, non-custodial liquidity protocol that lets users supply crypto assets to earn yield, borrow against collateral, and participate in DAO-governed lending markets across multiple chains.",
+  "main_products": [
+    "Aave V3 liquidity markets",
+    "Aave overcollateralized borrowing",
+    "GHO decentralized stablecoin",
+    "Umbrella safety and deficit coverage system",
+    "Aave governance stack"
+  ],
+  "target_users": [
+    "DAO treasuries seeking lending market exposure",
+    "Crypto asset holders seeking onchain yield",
+    "Borrowers using overcollateralized loans",
+    "Developers integrating lending primitives",
+    "Delegates, risk managers, and governance participants"
+  ],
+  "protocol_mechanism": {
+    "problem_solved": "Aave provides non-custodial money markets so users can earn interest on idle assets and borrow against posted collateral without relying on a centralized lender.",
+    "business_logic": "Suppliers deposit assets into Aave pools and receive yield-bearing positions, while borrowers post collateral and pay variable borrowing costs. Risk parameters, supported assets, and market configurations are governed by the DAO, and unhealthy positions can be liquidated when collateral ratios fall below protocol thresholds.",
+    "token_utility": "AAVE is the governance token for proposal and voting power. Within the broader Aave system, governance can direct treasury policy, market parameters, and ecosystem initiatives, while Umbrella and related safety mechanisms create a backstop layer that can involve user-staked positions.",
+    "governance_model": "Aave uses a governance flow that combines forum discussion, offchain signaling, and onchain proposal execution. The ecosystem also documents protocol and governance guardians plus steward roles, which improves emergency response but introduces operational power concentration risk.",
+    "ecosystem_position": "Aave is one of the largest DeFi lending brands, has a multi-chain footprint, runs a native stablecoin product through GHO, and is widely tracked by third-party analytics platforms and public governance venues."
+  },
+  "onchain_and_public_evidence": {
+    "main_contracts": [
+      {
+        "name": "Aave V3 Ethereum PoolAddressesProvider",
+        "chain": "Ethereum",
+        "address": "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e",
+        "source_url": "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol",
+        "note": "Core registry for the Ethereum V3 market."
+      },
+      {
+        "name": "Aave V3 Ethereum Pool Proxy",
+        "chain": "Ethereum",
+        "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+        "source_url": "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol",
+        "note": "Primary pool entrypoint for supply, borrow, repay, and liquidation actions."
+      },
+      {
+        "name": "Aave V3 Ethereum Pool Configurator",
+        "chain": "Ethereum",
+        "address": "0x64b761D848206f447Fe2dd461b0c635Ec39EbB27",
+        "source_url": "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol",
+        "note": "Used for market parameter and reserve configuration changes."
+      },
+      {
+        "name": "Aave V3 Ethereum Protocol Data Provider",
+        "chain": "Ethereum",
+        "address": "0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD",
+        "source_url": "https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol",
+        "note": "Read-oriented helper contract for reserve and user market data."
+      },
+      {
+        "name": "AAVE Token",
+        "chain": "Ethereum",
+        "address": "0x7Fc66500c84A76Ad7E9C93437bFc5Ac33E2DDaE9",
+        "source_url": "https://etherscan.io/token/0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+        "note": "Governance token commonly used as the protocol's public market identifier."
+      }
+    ],
+    "data_sources": [
+      {
+        "name": "Aave Official Website",
+        "url": "https://aave.com/",
+        "data_type": "Official project overview",
+        "why_relevant": "Best source for positioning, product framing, and official product navigation."
+      },
+      {
+        "name": "Aave Help Center",
+        "url": "https://aave.com/help",
+        "data_type": "Official educational and product documentation",
+        "why_relevant": "Useful for stable explanations of borrowing, governance, GHO, and ecosystem mechanics."
+      },
+      {
+        "name": "Aave Security Page",
+        "url": "https://aave.com/security",
+        "data_type": "Official security and audit aggregation",
+        "why_relevant": "Provides a canonical security landing page for audits, bug bounty references, and security posture review."
+      },
+      {
+        "name": "Aave Governance Forum",
+        "url": "https://governance.aave.com/",
+        "data_type": "Public governance discussion archive",
+        "why_relevant": "Useful for proposal history, delegate behavior, and parameter change context."
+      },
+      {
+        "name": "DefiLlama Aave Protocol Page",
+        "url": "https://defillama.com/protocol/aave",
+        "data_type": "Third-party protocol analytics",
+        "why_relevant": "Convenient public source for TVL, borrowed value, market cap, and chain footprint snapshots."
+      },
+      {
+        "name": "DefiLlama Fees Summary for Aave",
+        "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyFees",
+        "data_type": "Third-party fee and revenue snapshot API",
+        "why_relevant": "Useful for runtime-refreshable fee and revenue metrics."
+      },
+      {
+        "name": "DefiLlama Governance Page for Aave",
+        "url": "https://defillama.com/governance/aave",
+        "data_type": "Public governance analytics",
+        "why_relevant": "Useful for proposal count, delegate visibility, and governance activity snapshots."
+      },
+      {
+        "name": "Aave Address Book",
+        "url": "https://github.com/bgd-labs/aave-address-book",
+        "data_type": "Officially maintained contract address repository",
+        "why_relevant": "Best public reference for canonical contract addresses across deployments."
+      },
+      {
+        "name": "Immunefi Aave Bug Bounty Page",
+        "url": "https://immunefi.com/bug-bounty/aave/information/",
+        "data_type": "Public bounty program listing",
+        "why_relevant": "Helpful for independent confirmation that a live security bounty exists."
+      }
+    ],
+    "key_metrics": [
+      {
+        "metric_name": "Protocol TVL",
+        "value": "12483665814 USD",
+        "as_of_date": "2026-06-04",
+        "source_url": "https://api.llama.fi/protocol/aave",
+        "note": "DefiLlama protocol API snapshot; should be refreshed at report runtime."
+      },
+      {
+        "metric_name": "Borrowed Value",
+        "value": "10139664824 USD",
+        "as_of_date": "2026-06-04",
+        "source_url": "https://api.llama.fi/protocol/aave",
+        "note": "Taken from currentChainTvls.borrowed in the DefiLlama protocol API snapshot."
+      },
+      {
+        "metric_name": "AAVE Market Capitalization",
+        "value": "1088531938.36 USD",
+        "as_of_date": "2026-06-04",
+        "source_url": "https://api.llama.fi/protocol/aave",
+        "note": "Third-party market cap snapshot; should be rechecked before any live treasury decision."
+      },
+      {
+        "metric_name": "Protocol Fees (24h)",
+        "value": "1652381 USD",
+        "as_of_date": "2026-06-04",
+        "source_url": "https://api.llama.fi/summary/fees/aave?dataType=dailyFees",
+        "note": "Daily fee snapshot and naturally time-sensitive."
+      },
+      {
+        "metric_name": "Protocol Fees (30d)",
+        "value": "50458994 USD",
+        "as_of_date": "2026-06-04",
+        "source_url": "https://api.llama.fi/summary/fees/aave?dataType=dailyFees",
+        "note": "Rolling 30-day fees snapshot and naturally time-sensitive."
+      },
+      {
+        "metric_name": "Governance Proposals",
+        "value": "812",
+        "as_of_date": "2026-06-04",
+        "source_url": "https://defillama.com/governance/aave",
+        "note": "Public governance activity snapshot from DefiLlama."
+      }
+    ]
+  },
+  "risk_points": [
+    {
+      "risk_type": "Smart Contract & Technical Risk",
+      "risk_name": "Large multichain smart contract and oracle surface",
+      "description": "Aave operates across many deployments and relies on market parameters, liquidation logic, and oracle inputs to remain solvent. The system has strong security processes, but contract upgrades, integrations, or oracle-related failures can still create loss scenarios.",
+      "evidence_or_reasoning": "The protocol is publicly security-reviewed and bounty-covered, yet the same public materials show a broad surface area spanning contracts, audits, and ongoing upgrades. More deployments and supported assets increase operational complexity.",
+      "source_url": "https://aave.com/security"
+    },
+    {
+      "risk_type": "Token & Liquidity Risk",
+      "risk_name": "AAVE exposure, GHO dependency, and backstop mechanics",
+      "description": "Treasury exposure to Aave can involve AAVE token volatility and ecosystem-specific mechanisms such as GHO and Umbrella. These introduce market, peg, and backstop considerations beyond plain lending TVL.",
+      "evidence_or_reasoning": "Aave documents GHO as a native decentralized stablecoin and Umbrella as a deficit coverage system. That broadens the economic surface area that governance and markets must keep stable over time.",
+      "source_url": "https://aave.com/help/umbrella/what-is-umbrella"
+    },
+    {
+      "risk_type": "Governance Risk",
+      "risk_name": "Delegation and guardian power concentration",
+      "description": "Aave governance is transparent and active, but emergency guardians, steward roles, and delegated voting mean some decisions and risk changes can be influenced by a smaller operational set than the token holder base alone suggests.",
+      "evidence_or_reasoning": "Aave's community and governance documentation explicitly describes guardians, steward roles, and multisig structures. These are useful for safety and fast response, but they also create governance centralization and key-person risk to monitor.",
+      "source_url": "https://aave.com/help/governance/what-is-aave-community"
+    },
+    {
+      "risk_type": "Market / Competitive Risk",
+      "risk_name": "Competition from alternative lending protocols",
+      "description": "Aave remains a major lending venue, but treasury observers should compare it with other capital-efficient lending protocols that compete for deposits, borrow demand, and blue-chip collateral flows.",
+      "evidence_or_reasoning": "DefiLlama tracks Aave alongside other large lending protocols such as Morpho Blue and SparkLend. Competitive shifts can affect growth, fee generation, and strategic relevance even if Aave remains high quality.",
+      "source_url": "https://defillama.com/protocol/aave"
+    },
+    {
+      "risk_type": "Regulatory Risk",
+      "risk_name": "DeFi lending and stablecoin policy exposure",
+      "description": "Aave's combination of lending markets, governance operations, and a native USD-denominated stablecoin means the ecosystem may face evolving scrutiny around stablecoins, frontends, DAO participation, and cross-jurisdiction compliance expectations.",
+      "evidence_or_reasoning": "The project publicly documents GHO as a decentralized stablecoin within the Aave ecosystem. That creates a broader regulatory surface than a single-purpose lending interface alone.",
+      "source_url": "https://aave.com/docs/ecosystem/gho"
+    },
+    {
+      "risk_type": "Transparency / Evidence Quality Risk",
+      "risk_name": "Metric fragmentation and runtime refresh requirements",
+      "description": "Aave has strong public evidence quality overall, but some important decision metrics come from third-party analytics or dynamic dashboards and should be refreshed at report runtime rather than treated as static constants.",
+      "evidence_or_reasoning": "TVL, fees, market cap, and proposal counts are all easy to source publicly, but they naturally change over time and can differ by methodology. A treasury-facing report should lock these values with fresh timestamps before hashing outputs.",
+      "source_url": "https://defillama.com/protocol/aave"
+    }
+  ],
+  "evidence_summary": [
+    {
+      "fact": "Aave presents itself as an open-source and non-custodial liquidity protocol.",
+      "source_url": "https://aave.com/help/aave-101/introduction-to-aave",
+      "used_for": "Project overview and protocol fundamentals section."
+    },
+    {
+      "fact": "Aave lets users supply assets to earn interest and borrow against collateral.",
+      "source_url": "https://aave.com/help/aave-101/introduction-to-aave",
+      "used_for": "Business logic and product explanation."
+    },
+    {
+      "fact": "Aave documents deployments across multiple networks and references testnet access including Sepolia-oriented development workflows.",
+      "source_url": "https://aave.com/help/aave-101/accessing-aave",
+      "used_for": "Deployment scope and demo compatibility with Sepolia verification."
+    },
+    {
+      "fact": "Aave governance uses a public community process and governance documentation for proposals, voting, and execution.",
+      "source_url": "https://aave.com/help/governance/what-is-aave-governance",
+      "used_for": "Governance model summary."
+    },
+    {
+      "fact": "Aave community documentation publicly lists guardian and steward roles used for governance and protocol operations.",
+      "source_url": "https://aave.com/help/governance/what-is-aave-community",
+      "used_for": "Governance risk analysis."
+    },
+    {
+      "fact": "GHO is an Aave ecosystem stablecoin with protocol-level economic relevance to the DAO.",
+      "source_url": "https://aave.com/docs/ecosystem/gho",
+      "used_for": "Token utility, ecosystem strategy, and regulatory risk discussion."
+    },
+    {
+      "fact": "Umbrella is described by Aave as a mechanism for deficit coverage and safety support.",
+      "source_url": "https://aave.com/help/umbrella/what-is-umbrella",
+      "used_for": "Smart contract, backstop, and token risk analysis."
+    },
+    {
+      "fact": "Aave maintains a public security landing page that aggregates audits and security information.",
+      "source_url": "https://aave.com/security",
+      "used_for": "Technical diligence and security posture section."
+    },
+    {
+      "fact": "A live public bug bounty for Aave is listed on Immunefi.",
+      "source_url": "https://immunefi.com/bug-bounty/aave/information/",
+      "used_for": "Independent validation of active security incentives."
+    },
+    {
+      "fact": "DefiLlama publicly tracks Aave protocol TVL, borrowed value, and fees.",
+      "source_url": "https://defillama.com/protocol/aave",
+      "used_for": "Onchain activity and market traction evidence."
+    },
+    {
+      "fact": "DefiLlama publicly tracks Aave governance proposal activity.",
+      "source_url": "https://defillama.com/governance/aave",
+      "used_for": "Governance activity and operational maturity evidence."
+    },
+    {
+      "fact": "Aave's public address book exposes canonical contract addresses for specific deployments such as Ethereum V3.",
+      "source_url": "https://github.com/bgd-labs/aave-address-book",
+      "used_for": "Evidence bundle contract references and reproducible verification."
+    }
+  ],
+  "suggested_risk_scoring_inputs": {
+    "protocol_fundamentals": {
+      "score_suggestion": "4/5",
+      "reason": "Aave has a clear value proposition, strong category fit, and a mature product surface for lending, borrowing, and ecosystem expansion."
+    },
+    "onchain_activity": {
+      "score_suggestion": "4/5",
+      "reason": "Public analytics show large TVL, large borrowed balances, and ongoing fee generation, although the final report should refresh these values at runtime."
+    },
+    "smart_contract_and_technical_risk": {
+      "score_suggestion": "3/5",
+      "reason": "Security evidence is strong, but a large multichain code and oracle surface keeps technical risk meaningfully above zero."
+    },
+    "token_and_liquidity_risk": {
+      "score_suggestion": "3/5",
+      "reason": "AAVE token volatility, GHO-related ecosystem dependence, and safety-module style backstop mechanics create moderate risk for treasury-oriented exposure."
+    },
+    "governance_risk": {
+      "score_suggestion": "3/5",
+      "reason": "Governance is active and public, but guardian, steward, and delegation structures introduce some concentration and execution risk."
+    },
+    "transparency_and_evidence_quality": {
+      "score_suggestion": "4/5",
+      "reason": "Aave has strong public evidence quality across docs, security materials, governance venues, and analytics, though dynamic metrics still require timestamped refresh before final hashing."
+    }
+  },
+  "demo_notes": {
+    "why_this_project_is_good_for_demo": "Aave is a strong demo subject because it is well known, has abundant public evidence, exposes both protocol and governance research angles, and maps naturally to treasury-oriented due diligence.",
+    "possible_report_angle": "Frame the report as a strategic watchlist assessment for a DAO treasury: strong protocol fundamentals and evidence quality, balanced against governance concentration, technical complexity, and market/regulatory risks.",
+    "limitations": [
+      "TVL, borrowed value, fees, market cap, and governance counts are time-sensitive and should be refreshed before producing final report hashes.",
+      "The contract list in this demo packet focuses on the Ethereum V3 market and does not enumerate every deployment on every supported network.",
+      "Some public Aave pages are educational or marketing-oriented, so quantitative claims should be cross-checked against onchain or analytics sources in production.",
+      "This demo packet is suitable for Agent input preparation, not for final legal, accounting, or investment approval."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "glm_backend": "fallback",
+  "glm_api_status": "error_fallback",
+  "note": "Fallback deterministic output generated because the GLM-5.1 API call failed: Network error while calling Hugging Face GLM backend: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)",
+  "task_id": "task_001",
+  "research_target": "Aave",
+  "objective": "Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.",
+  "plan_steps": [
+    "Load task_input, project_data, final_report, evidence_bundle, and proof payload.",
+    "Summarize the target protocol and research goal.",
+    "Map evidence coverage, risk points, and expected report artifacts.",
+    "Plan a self-review against payment and proof constraints.",
+    "Explain how CAW payment and Sepolia proof fit the workflow without mutating final artifacts."
+  ],
+  "expected_artifacts": [
+    "glm_research_plan.json",
+    "glm_self_review.json",
+    "glm_agent_trace.json",
+    "glm_demo_summary.md"
+  ],
+  "tool_usage_plan": [
+    "Read final demo artifacts from demo/current.",
+    "Use GLM-5.1 when configured, otherwise deterministic fallback.",
+    "Write all GLM outputs to demo/glm_agent_demo only."
+  ],
+  "verification_plan": [
+    "Do not replace or edit demo/current artifacts.",
+    "Respect existing reportHash, evidenceBundleHash, and paymentAmountHash bindings.",
+    "Treat demo/current as the only source of truth for proof verification."
+  ],
+  "caw_payment_awareness": "CAW payment has already been completed in the main demo line and is referenced for planning context only.",
+  "onchain_proof_awareness": "Sepolia submitProof has already been completed in the main demo line and must not be mutated by this GLM demo layer.",
+  "glm_api_message": "Network error while calling Hugging Face GLM backend: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)",
+  "glm_model": "zai-org/GLM-5.1-FP8",
+  "glm_base_url": "https://api-inference.huggingface.co/models/zai-org/GLM-5.1-FP8",
+  "zai_api_attempted": false,
+  "huggingface_attempted": true,
+  "fallback_used": true,
+  "error_summary": "Hugging Face network error: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+}

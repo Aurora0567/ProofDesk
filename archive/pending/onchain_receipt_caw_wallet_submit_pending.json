@@ -1,0 +1,13 @@
+{
+  "status": "pending",
+  "failure_step": "pact pending approval",
+  "pact_id": "cce1cd97-5c5b-4f3f-af42-92fc5ec4d6c7",
+  "approval_id": "9a521f76-a611-46ea-973e-cabb358f70da",
+  "taskId": "task_001_caw_wallet_submit",
+  "taskIdBytes32": "0x5718ea08aaee6e2d849d93e9391655d6c9e229967a2bba967b8e6c7e35644345",
+  "contractAddress": "0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1",
+  "agentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+  "submittedBy": "cobo_agentic_wallet",
+  "reason": "Pact status is pending_approval. Approve it in Cobo Agentic Wallet App, then rerun node caw/caw_submit_proof.js.",
+  "timestamp": "2026-06-04T12:17:03.174Z"
+}

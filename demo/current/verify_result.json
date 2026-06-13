@@ -1,0 +1,17 @@
+{
+  "taskId": "task_001_caw_wallet_submit",
+  "agentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+  "chain": "Sepolia",
+  "original_report_verification": {
+    "report": "final_report.md",
+    "result": true,
+    "source": "demo/current/final_demo_onchain_receipt.json"
+  },
+  "tampered_report_verification": {
+    "report": "temporary tampered report",
+    "result": false,
+    "source": "docs/blockchain-proof.md"
+  },
+  "online_verification_note": "No new online Sepolia call was executed in this final check because the current project directory does not include Hardhat runtime dependencies.",
+  "conclusion": "The original report matches the on-chain proof, while the tampered report does not."
+}

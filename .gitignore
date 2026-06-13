@@ -1,0 +1,13 @@
+.env
+cobo_api_private_key.pem
+cobo_api_public_key.pem
+node_modules/
+artifacts/
+cache/
+coverage/
+deployments/*.local.json
+caw/caw_config.json
+npm-debug.log*
+__pycache__/
+*.pyc
+.DS_Store

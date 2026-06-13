@@ -1,0 +1,14 @@
+{
+  "status": "pending",
+  "failure_step": "pact not approved",
+  "reason": "Pact status is pending_approval. Approve it in Cobo Agentic Wallet App, then rerun PAYMENT_MODE=caw node caw/caw_payment_demo.js.",
+  "pact_id": "6d067192-285f-4a0a-875f-41e0447b4156",
+  "wallet_id": "4dd1e771-c5eb-4639-86e5-d9ac485e6aee",
+  "agent_wallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+  "receiver": "0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A",
+  "amount": "0.001",
+  "token": "SepoliaETH",
+  "chain": "Sepolia",
+  "payment_type": "cobo_agentic_wallet",
+  "timestamp": "2026-06-04T09:32:18.364Z"
+}

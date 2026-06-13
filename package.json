@@ -1,0 +1,28 @@
+{
+  "name": "proofdesk-sepolia-proof",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ProofDesk Blockchain / CAW / Sepolia proof module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:sepolia": "hardhat run scripts/deploy_proof_registry.js --network sepolia",
+    "submit:proof": "hardhat run scripts/submit_proof.js --network sepolia",
+    "get:proof": "hardhat run scripts/get_proof.js --network sepolia",
+    "verify:report": "hardhat run scripts/verify_report.js --network sepolia",
+    "verify:modified": "VERIFY_REPORT_PATH=backend/outputs/final_report_modified.md hardhat run scripts/verify_report.js --network sepolia",
+    "test": "hardhat test",
+    "payment:fallback": "PAYMENT_MODE=fallback node caw/caw_payment_demo.js",
+    "payment:caw": "PAYMENT_MODE=caw node caw/caw_payment_demo.js",
+    "submit:proof:caw-wallet": "node caw/caw_submit_proof.js"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "dotenv": "^16.4.7",
+    "ethers": "^6.15.0",
+    "hardhat": "^2.22.19"
+  },
+  "optionalDependencies": {
+    "@cobo/agentic-wallet": "latest"
+  },
+  "devDependencies": {}
+}

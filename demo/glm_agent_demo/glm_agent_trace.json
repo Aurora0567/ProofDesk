@@ -1,0 +1,40 @@
+{
+  "glm_backend": "fallback",
+  "glm_api_status": "error_fallback",
+  "note": "Fallback deterministic output generated because the GLM-5.1 API call failed: Network error while calling Hugging Face GLM backend: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)",
+  "task_understanding": "The task is to show how a GLM-5.1-driven agent can read research inputs, plan work, self-review delivery quality, and describe an execution trace without altering the final proof artifacts.",
+  "decomposition": [
+    "Read final verified artifacts.",
+    "Understand the DAO research objective.",
+    "Generate planning metadata.",
+    "Generate self-review metadata.",
+    "Generate execution trace metadata.",
+    "Keep all outputs in demo/glm_agent_demo only."
+  ],
+  "execution_steps": [
+    "Loaded current demo artifacts and optional backend examples.",
+    "Prepared prompts or fallback structures.",
+    "Generated plan, review, and trace outputs as GLM demo artifacts.",
+    "Preserved the existing Cobo and Sepolia proof flow as the source of truth."
+  ],
+  "self_correction_points": [
+    "Do not overwrite the final report.",
+    "Do not regenerate any proof hash for demo/current.",
+    "Do not mutate CAW payment or Sepolia receipts."
+  ],
+  "final_delivery_artifacts": [
+    "demo/glm_agent_demo/glm_research_plan.json",
+    "demo/glm_agent_demo/glm_self_review.json",
+    "demo/glm_agent_demo/glm_agent_trace.json",
+    "demo/glm_agent_demo/glm_demo_summary.md"
+  ],
+  "why_this_is_long_horizon": "The workflow shows planning, review, execution tracing, payment awareness, and proof awareness across multiple linked artifacts rather than a single one-shot answer.",
+  "why_this_fits_zai_track": "It demonstrates the intended GLM-5.1 agent roles in long-horizon planning, self-review, trace generation, and verifiable delivery awareness.",
+  "glm_api_message": "Network error while calling Hugging Face GLM backend: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)",
+  "glm_model": "zai-org/GLM-5.1-FP8",
+  "glm_base_url": "https://api-inference.huggingface.co/models/zai-org/GLM-5.1-FP8",
+  "zai_api_attempted": false,
+  "huggingface_attempted": true,
+  "fallback_used": true,
+  "error_summary": "Hugging Face network error: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+}

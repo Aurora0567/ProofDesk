@@ -1,0 +1,10 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contractName": "ProofRegistry",
+  "contractAddress": "0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1",
+  "deployTxHash": "0xeaf5b0788e1d674f018c273e445bd19a0fbdf42074d4d9a4015315718bbe8f9d",
+  "deployer": "0x8618a2C2D2b6715Cb71b9593BfEAf40582ace0f9",
+  "etherscanUrl": "https://sepolia.etherscan.io/tx/0xeaf5b0788e1d674f018c273e445bd19a0fbdf42074d4d9a4015315718bbe8f9d",
+  "deployedAt": "2026-06-04T07:37:26.117Z"
+}

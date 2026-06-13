@@ -1,0 +1,13 @@
+{
+  "chain": "Sepolia",
+  "chain_id": "SETH",
+  "token": "SepoliaETH",
+  "token_id": "SETH",
+  "amount": "0.001",
+  "receiver": "0x1111111111111111111111111111111111111111",
+  "allowed_receivers": [
+    "0x1111111111111111111111111111111111111111"
+  ],
+  "single_payment_limit": "0.002 ETH",
+  "budget_limit": "5 test USDC equivalent"
+}

@@ -1,0 +1,182 @@
+{
+  "task_id": "task_001",
+  "user_task": {
+    "task_id": "task_001",
+    "client_type": "DAO",
+    "research_target": "Aave",
+    "research_goal": "Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.",
+    "budget": "5 test USDC",
+    "delivery_requirement": "Generate a due-diligence report with risk score, evidence summary, payment proof placeholder, and final recommendation.",
+    "verification_requirement": "The final report and evidence bundle should be hash-verifiable on Sepolia."
+  },
+  "agent_plan": {
+    "task_id": "task_001",
+    "research_target": "Aave",
+    "client_type": "DAO",
+    "objective": "Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.",
+    "plan": [
+      {
+        "step": 1,
+        "name": "Protocol Overview",
+        "goal": "Summarize the target protocol, category, users, and high-level value proposition.",
+        "input_fields": [
+          "project_name",
+          "category",
+          "short_description",
+          "target_users"
+        ],
+        "expected_output": "A concise protocol overview with the target's positioning and intended treasury relevance."
+      },
+      {
+        "step": 2,
+        "name": "Public Evidence Collection",
+        "goal": "Collect verifiable public sources, contract references, and time-sensitive metrics.",
+        "input_fields": [
+          "onchain_and_public_evidence",
+          "evidence_summary"
+        ],
+        "expected_output": "A structured evidence inventory with sources, metrics, and reusable facts."
+      },
+      {
+        "step": 3,
+        "name": "Risk Dimension Analysis",
+        "goal": "Review protocol, technical, token, governance, market, regulatory, and transparency risks.",
+        "input_fields": [
+          "risk_points",
+          "protocol_mechanism",
+          "demo_notes"
+        ],
+        "expected_output": "A risk-dimension narrative grounded in the provided risk points and evidence."
+      },
+      {
+        "step": 4,
+        "name": "Risk Scoring",
+        "goal": "Convert structured scoring inputs into weighted dimensions and a final letter rating.",
+        "input_fields": [
+          "suggested_risk_scoring_inputs"
+        ],
+        "expected_output": "A deterministic weighted scorecard with rating explanation."
+      },
+      {
+        "step": 5,
+        "name": "Report Generation",
+        "goal": "Assemble an English due-diligence report using only the approved local inputs and computed score.",
+        "input_fields": [
+          "task_input",
+          "project_data",
+          "research_plan",
+          "risk_scoring_result"
+        ],
+        "expected_output": "A final markdown report suitable for demo review and local hashing."
+      },
+      {
+        "step": 6,
+        "name": "Self Review and Evidence Packaging",
+        "goal": "Check report completeness, package tool outputs, and prepare local proof payload fields.",
+        "input_fields": [
+          "final_report",
+          "risk_scoring_result",
+          "evidence_summary",
+          "risk_points"
+        ],
+        "expected_output": "A self-review checklist, evidence bundle, and proof payload ready for later onchain submission."
+      }
+    ],
+    "long_horizon_features": [
+      "task decomposition",
+      "multi-step execution",
+      "risk scoring",
+      "self-review",
+      "evidence bundle generation",
+      "hash-verifiable delivery"
+    ]
+  },
+  "tool_calls": [
+    {
+      "tool": "local_project_data_reader",
+      "status": "success",
+      "output_summary": "Loaded structured Aave project data."
+    },
+    {
+      "tool": "local_planner",
+      "status": "success",
+      "output_summary": "Generated six-step research plan."
+    },
+    {
+      "tool": "risk_scoring_module",
+      "status": "success",
+      "output_summary": "Generated weighted risk score and rating."
+    },
+    {
+      "tool": "report_generator",
+      "status": "success",
+      "output_summary": "Generated final due-diligence report."
+    }
+  ],
+  "payment_log": {
+    "status": "success",
+    "agent_wallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+    "receiver": "0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A",
+    "amount": "0.001",
+    "token": "SepoliaETH",
+    "chain": "Sepolia",
+    "tx_hash": "0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47",
+    "payment_type": "cobo_agentic_wallet",
+    "wallet_id": "4dd1e771-c5eb-4639-86e5-d9ac485e6aee",
+    "budget_limit": "5 test USDC equivalent",
+    "single_payment_limit": "0.002 ETH",
+    "whitelist_checked": true,
+    "timestamp": "2026-06-04T09:33:54.215Z"
+  },
+  "data_summary": {
+    "project_name": "Aave",
+    "source_count": 9,
+    "key_metric_count": 6,
+    "risk_point_count": 6,
+    "evidence_summary_count": 12
+  },
+  "self_review": {
+    "checks": [
+      {
+        "item": "report_contains_executive_summary",
+        "passed": true
+      },
+      {
+        "item": "report_contains_risk_scoring",
+        "passed": true
+      },
+      {
+        "item": "report_contains_key_risk_points",
+        "passed": true
+      },
+      {
+        "item": "report_contains_evidence_summary",
+        "passed": true
+      },
+      {
+        "item": "report_contains_payment_and_proof_placeholder",
+        "passed": true
+      },
+      {
+        "item": "report_contains_final_recommendation",
+        "passed": true
+      },
+      {
+        "item": "risk_points_count_at_least_6",
+        "passed": true
+      },
+      {
+        "item": "evidence_summary_count_at_least_8",
+        "passed": true
+      }
+    ],
+    "missing_items": [],
+    "revision_required": false,
+    "final_check": "All required demo report sections and minimum evidence thresholds are present."
+  },
+  "final_output": {
+    "report_file": "backend/outputs/final_report.md",
+    "risk_rating": "B",
+    "total_weighted_score": 3.5
+  }
+}

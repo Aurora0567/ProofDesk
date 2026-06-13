@@ -1,0 +1,24 @@
+{
+  "glm_backend": "fallback",
+  "glm_api_status": "error_fallback",
+  "note": "Fallback deterministic output generated because the GLM-5.1 API call failed: Network error while calling Hugging Face GLM backend: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)",
+  "report_completeness": "The final report already exists in demo/current and covers due-diligence structure for the main demo line.",
+  "evidence_quality": "The evidence bundle records task context, tool calls, payment log, self-review, and final output metadata.",
+  "hash_verification_awareness": "This GLM layer is aware that reportHash, evidenceBundleHash, and paymentAmountHash are already bound to the Sepolia proof flow.",
+  "payment_proof_awareness": "The CAW payment record is already linked to the proof payload and should remain unchanged.",
+  "missing_items": [
+    "No live GLM-5.1 API output was produced because the API key is unavailable."
+  ],
+  "risks_for_demo": [
+    "Judges without API keys will only see fallback deterministic outputs.",
+    "The optional GLM layer must be clearly presented as non-mutating relative to demo/current."
+  ],
+  "recommendation": "Use these outputs to explain the intended GLM-5.1 planner, reviewer, and trace generator roles without replacing the on-chain-verified artifacts.",
+  "glm_api_message": "Network error while calling Hugging Face GLM backend: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)",
+  "glm_model": "zai-org/GLM-5.1-FP8",
+  "glm_base_url": "https://api-inference.huggingface.co/models/zai-org/GLM-5.1-FP8",
+  "zai_api_attempted": false,
+  "huggingface_attempted": true,
+  "fallback_used": true,
+  "error_summary": "Hugging Face network error: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+}

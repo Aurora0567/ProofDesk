@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "agent_wallet": "0x0000000000000000000000000000000000000000",
+  "receiver": "0x1111111111111111111111111111111111111111",
+  "amount": "0.001",
+  "token": "SepoliaETH",
+  "chain": "Sepolia",
+  "tx_hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "payment_type": "fallback_testnet_transfer",
+  "budget_limit": "5 test USDC equivalent",
+  "single_payment_limit": "0.002 ETH",
+  "whitelist_checked": true,
+  "timestamp": "2026-06-04T00:00:00.000Z"
+}

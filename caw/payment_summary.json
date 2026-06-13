@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "agent_wallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+  "receiver": "0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A",
+  "amount": "0.001",
+  "token": "SepoliaETH",
+  "chain": "Sepolia",
+  "tx_hash": "0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47",
+  "payment_type": "cobo_agentic_wallet",
+  "wallet_id": "4dd1e771-c5eb-4639-86e5-d9ac485e6aee",
+  "budget_limit": "5 test USDC equivalent",
+  "single_payment_limit": "0.002 ETH",
+  "whitelist_checked": true,
+  "timestamp": "2026-06-04T09:33:54.215Z"
+}

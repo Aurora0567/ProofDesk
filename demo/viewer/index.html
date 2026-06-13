@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProofDesk Verification Viewer</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: rgba(255, 251, 245, 0.92);
+      --ink: #1d1a16;
+      --muted: #6f665c;
+      --line: rgba(29, 26, 22, 0.14);
+      --accent: #0e7c66;
+      --accent-soft: rgba(14, 124, 102, 0.12);
+      --warn: #a66b00;
+      --warn-soft: rgba(166, 107, 0, 0.12);
+      --danger: #a33732;
+      --danger-soft: rgba(163, 55, 50, 0.12);
+      --shadow: 0 24px 60px rgba(29, 26, 22, 0.12);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(14, 124, 102, 0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(163, 55, 50, 0.12), transparent 26%),
+        linear-gradient(180deg, #f8f4ed 0%, #efe8dc 100%);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1220px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--paper);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -35% auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(14, 124, 102, 0.18), transparent 65%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(29, 26, 22, 0.05);
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      max-width: 78ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .hero-badges,
+    .card-grid,
+    .hash-grid,
+    .detail-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-badges {
+      margin-top: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+
+    .card-grid {
+      margin-top: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .detail-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+      margin-top: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h2,
+    .panel h3 {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .metric-value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    .metric-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status-pass {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .status-warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .status-fail {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .status-neutral {
+      background: rgba(29, 26, 22, 0.06);
+      color: var(--muted);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .link-list,
+    .fact-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .link-row,
+    .fact-row {
+      display: grid;
+      gap: 6px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .hash-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 18px;
+    }
+
+    .hash-card {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.62);
+    }
+
+    .hash-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hash-value {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      word-break: break-all;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(29, 26, 22, 0.05);
+      margin: 8px 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fffaf2;
+      box-shadow: 0 14px 26px rgba(29, 26, 22, 0.18);
+    }
+
+    .btn-soft {
+      background: rgba(29, 26, 22, 0.08);
+      color: var(--ink);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 420px;
+      resize: vertical;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      font: 14px/1.6 "Consolas", "Courier New", monospace;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+    }
+
+    .note-box {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(29, 26, 22, 0.04);
+      line-height: 1.6;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 960px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        width: min(100vw - 20px, 1220px);
+        padding-top: 18px;
+      }
+
+      .hero,
+      .panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">ProofDesk Workbench · Read-only Verification Viewer</div>
+      <h1>Local hash recomputation with on-chain proof comparison.</h1>
+      <p>
+        This single-file viewer is a stage-friendly verification surface for the accepted ProofDesk demo.
+        It embeds the frozen report, evidence bundle, payment summary, and anchored proof metadata so the browser
+        can recompute hashes locally. No wallet, no framework, no backend, and no mutation of <code>demo/current/</code>.
+      </p>
+      <div class="hero-badges">
+        <div class="metric-card">
+          <div class="metric-label">Task</div>
+          <div class="metric-value" id="taskIdValue"></div>
+          <div class="metric-sub" id="researchTargetValue"></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Current MVP</div>
+          <div class="metric-value">Cobo + Sepolia</div>
+          <div class="metric-sub">Deterministic research delivery with CAW payment and anchored proof hashes.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Integration Status</div>
+          <div class="metric-value" id="overallStatusValue"></div>
+          <div class="metric-sub" id="warningValue"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top: 18px;">
+      <h2>Demo Snapshot</h2>
+      <div class="card-grid">
+        <div class="metric-card">
+          <div class="metric-label">Agent Wallet</div>
+          <div class="metric-value" style="font-size: 18px;" id="agentWalletValue"></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Risk Score</div>
+          <div class="metric-value" id="riskScoreValue"></div>
+          <div class="metric-sub">Final report recommendation: strategic watchlist with monitoring.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Original Verification</div>
+          <div class="metric-value" id="originalResultValue"></div>
+          <div class="metric-sub">Documented in the saved submitProof receipt.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Tamper Check</div>
+          <div class="metric-value" id="tamperedResultValue"></div>
+          <div class="metric-sub">Any edit to the report should break the anchored hash match.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-grid">
+      <section class="panel">
+        <h2>Task · Payment · Proof</h2>
+        <div class="fact-list">
+          <div class="fact-row">
+            <strong>Research target</strong>
+            <span class="muted">Aave due-diligence for DAO treasury watchlist suitability.</span>
+          </div>
+          <div class="fact-row">
+            <strong>Evidence bundle coverage</strong>
+            <span class="muted" id="evidenceCoverageValue"></span>
+          </div>
+          <div class="fact-row">
+            <strong>Budget and payment execution</strong>
+            <span class="muted" id="paymentSummaryValue"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Explorer Links</h2>
+        <div class="link-list">
+          <a class="link-row" id="paymentTxLink" target="_blank" rel="noreferrer">
+            <strong>CAW payment txHash</strong>
+            <span class="muted" id="paymentTxLabel"></span>
+          </a>
+          <a class="link-row" id="submitProofLink" target="_blank" rel="noreferrer">
+            <strong>submitProof txHash</strong>
+            <span class="muted" id="submitProofLabel"></span>
+          </a>
+          <a class="link-row" id="contractLink" target="_blank" rel="noreferrer">
+            <strong>ProofRegistry contract</strong>
+            <span class="muted" id="contractLabel"></span>
+          </a>
+          <a class="link-row" id="reportFileLink" target="_blank" rel="noreferrer">
+            <strong>Frozen final report</strong>
+            <span class="muted">Open <code>demo/current/final_report.md</code></span>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel" style="margin-top: 18px;">
+      <h2>Anchored Hashes</h2>
+      <p class="muted">The button below recomputes hashes locally in the browser. Report text is editable for live tamper demos; evidence and payment stay frozen and read-only.</p>
+      <div class="toolbar">
+        <button class="btn-primary" id="verifyButton">Verify Current Artifacts</button>
+        <button class="btn-soft" id="resetButton">Reset Original Report</button>
+        <button class="btn-danger" id="tamperButton">Inject Demo Tamper</button>
+      </div>
+      <div class="hash-grid">
+        <div class="hash-card">
+          <div class="hash-name">Report Hash</div>
+          <div id="reportStatus" class="status-chip status-neutral">Not checked yet</div>
+          <div class="hash-value" id="reportComputedHash"></div>
+          <div class="muted">Anchored: <code id="reportAnchoredHash"></code></div>
+        </div>
+        <div class="hash-card">
+          <div class="hash-name">Evidence Bundle Hash</div>
+          <div id="evidenceStatus" class="status-chip status-neutral">Frozen artifact</div>
+          <div class="hash-value" id="evidenceComputedHash"></div>
+          <div class="muted">Anchored: <code id="evidenceAnchoredHash"></code></div>
+        </div>
+        <div class="hash-card">
+          <div class="hash-name">Payment Amount Hash</div>
+          <div id="paymentStatus" class="status-chip status-neutral">Frozen artifact</div>
+          <div class="hash-value" id="paymentComputedHash"></div>
+          <div class="muted">Anchored: <code id="paymentAnchoredHash"></code></div>
+        </div>
+      </div>
+      <div class="note-box" id="verificationNote"></div>
+    </section>
+
+    <section class="detail-grid">
+      <section class="panel">
+        <h2>Report Surface</h2>
+        <p class="muted">Edit the report text below and click verify. The original report should match the anchored <code>reportHash</code>; any tamper should fail.</p>
+        <textarea id="reportEditor" spellcheck="false"></textarea>
+      </section>
+
+      <section class="panel">
+        <h2>What This Shows</h2>
+        <div class="fact-list">
+          <div class="fact-row">
+            <strong>Original report</strong>
+            <span class="muted">Should validate with a green check because local recomputation matches the saved payload and receipt hash.</span>
+          </div>
+          <div class="fact-row">
+            <strong>Tampered report</strong>
+            <span class="muted">Any content edit should turn the report hash red because the recomputed value diverges from the anchored one.</span>
+          </div>
+          <div class="fact-row">
+            <strong>Acceptance context</strong>
+            <span class="muted">The final integration result remains <code>PASS_WITH_WARNINGS</code> because the local directory does not include Hardhat runtime for a fresh online Sepolia check.</span>
+          </div>
+          <div class="fact-row">
+            <strong>Reference tampered hash</strong>
+            <span class="muted"><code id="referenceTamperedHash"></code></span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script id="proofdesk-data" type="application/json">{"payload": {"taskId": "task_001_caw_wallet_submit", "agentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0", "reportHash": "0x6bdc8a2ee8a55287c011c2c214d1863156671ea4f67800b7c15cd41ba880281b", "evidenceBundleHash": "0x796adeea239ac0aedccb0f68bb0a41af5ba69f7de951b746a1d25e5e5c9bec40", "paymentAmountHash": "0x9365ec2179b8da3aedf6ad6915d85ddea5601e0e719de20d733f5a591cc513c1", "paymentTxHash": "0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47", "riskScore": "B", "researchTarget": "Aave", "chain": "Sepolia", "proofStatus": "verified"}, "deployment": {"network": "sepolia", "chainId": 11155111, "contractName": "ProofRegistry", "contractAddress": "0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1", "deployTxHash": "0xeaf5b0788e1d674f018c273e445bd19a0fbdf42074d4d9a4015315718bbe8f9d", "deployer": "0x8618a2C2D2b6715Cb71b9593BfEAf40582ace0f9", "etherscanUrl": "https://sepolia.etherscan.io/tx/0xeaf5b0788e1d674f018c273e445bd19a0fbdf42074d4d9a4015315718bbe8f9d", "deployedAt": "2026-06-04T07:37:26.117Z"}, "receipt": {"taskId": "task_001_caw_wallet_submit", "taskIdBytes32": "0x5718ea08aaee6e2d849d93e9391655d6c9e229967a2bba967b8e6c7e35644345", "contractAddress": "0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1", "agentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0", "submitProofTxHash": "0xf5c2b954d5e0d8ca4809b5ffa938836c1d5a3e90d46279ce3bcd87338e6b5a96", "sepoliaExplorerUrl": "https://sepolia.etherscan.io/tx/0xf5c2b954d5e0d8ca4809b5ffa938836c1d5a3e90d46279ce3bcd87338e6b5a96", "reportHash": "0x6bdc8a2ee8a55287c011c2c214d1863156671ea4f67800b7c15cd41ba880281b", "evidenceBundleHash": "0x796adeea239ac0aedccb0f68bb0a41af5ba69f7de951b746a1d25e5e5c9bec40", "paymentAmountHash": "0x9365ec2179b8da3aedf6ad6915d85ddea5601e0e719de20d733f5a591cc513c1", "verifyResult": true, "submittedBy": "cobo_agentic_wallet", "submittedAt": "2026-06-04T12:24:42.974Z"}, "verifyResult": {"taskId": "task_001_caw_wallet_submit", "agentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0", "chain": "Sepolia", "original_report_verification": {"report": "final_report.md", "result": true, "source": "demo/current/final_demo_onchain_receipt.json"}, "tampered_report_verification": {"report": "temporary tampered report", "result": false, "source": "docs/blockchain-proof.md"}, "online_verification_note": "No new online Sepolia call was executed in this final check because the current project directory does not include Hardhat runtime dependencies.", "conclusion": "The original report matches the on-chain proof, while the tampered report does not."}, "payment": {"status": "success", "agent_wallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0", "receiver": "0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A", "amount": "0.001", "token": "SepoliaETH", "chain": "Sepolia", "tx_hash": "0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47", "payment_type": "cobo_agentic_wallet", "wallet_id": "4dd1e771-c5eb-4639-86e5-d9ac485e6aee", "budget_limit": "5 test USDC equivalent", "single_payment_limit": "0.002 ETH", "whitelist_checked": true, "timestamp": "2026-06-04T09:33:54.215Z"}, "reportText": "# ProofDesk Web3 Due-Diligence Report: Aave\n\n## 1. Executive Summary\nAave is being reviewed for DAO treasury exposure or strategic watchlist suitability. Based on the structured local evidence set and deterministic scoring workflow, the project received a rating of B with a total weighted score of 3.5. Suitable for strategic watchlist with monitoring.\n\n## 2. Research Task and Scope\n- Task ID: task_001\n- Client type: DAO\n- Research target: Aave\n- Research goal: Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.\n- Budget: 5 test USDC\n- Delivery requirement: Generate a due-diligence report with risk score, evidence summary, payment proof placeholder, and final recommendation.\n- Verification requirement: The final report and evidence bundle should be hash-verifiable on Sepolia.\n\n## 3. Project Overview\n- Project name: Aave\n- Category: DeFi lending and borrowing protocol\n- Official website: https://aave.com/\n- Docs URL: https://aave.com/docs\n- Short description: Aave is an open-source, non-custodial liquidity protocol that lets users supply crypto assets to earn yield, borrow against collateral, and participate in DAO-governed lending markets across multiple chains.\n- Main products:\n- Aave V3 liquidity markets\n- Aave overcollateralized borrowing\n- GHO decentralized stablecoin\n- Umbrella safety and deficit coverage system\n- Aave governance stack\n- Target users:\n- DAO treasuries seeking lending market exposure\n- Crypto asset holders seeking onchain yield\n- Borrowers using overcollateralized loans\n- Developers integrating lending primitives\n- Delegates, risk managers, and governance participants\n\n## 4. Protocol Mechanism\n- Problem solved: Aave provides non-custodial money markets so users can earn interest on idle assets and borrow against posted collateral without relying on a centralized lender.\n- Business logic: Suppliers deposit assets into Aave pools and receive yield-bearing positions, while borrowers post collateral and pay variable borrowing costs. Risk parameters, supported assets, and market configurations are governed by the DAO, and unhealthy positions can be liquidated when collateral ratios fall below protocol thresholds.\n- Token utility: AAVE is the governance token for proposal and voting power. Within the broader Aave system, governance can direct treasury policy, market parameters, and ecosystem initiatives, while Umbrella and related safety mechanisms create a backstop layer that can involve user-staked positions.\n- Governance model: Aave uses a governance flow that combines forum discussion, offchain signaling, and onchain proposal execution. The ecosystem also documents protocol and governance guardians plus steward roles, which improves emergency response but introduces operational power concentration risk.\n- Ecosystem position: Aave is one of the largest DeFi lending brands, has a multi-chain footprint, runs a native stablecoin product through GHO, and is widely tracked by third-party analytics platforms and public governance venues.\n\n## 5. On-chain and Public Evidence\n### Main Contracts\n- Aave V3 Ethereum PoolAddressesProvider (Ethereum): `0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e`. Source: https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol. Note: Core registry for the Ethereum V3 market.\n- Aave V3 Ethereum Pool Proxy (Ethereum): `0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2`. Source: https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol. Note: Primary pool entrypoint for supply, borrow, repay, and liquidation actions.\n- Aave V3 Ethereum Pool Configurator (Ethereum): `0x64b761D848206f447Fe2dd461b0c635Ec39EbB27`. Source: https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol. Note: Used for market parameter and reserve configuration changes.\n- Aave V3 Ethereum Protocol Data Provider (Ethereum): `0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD`. Source: https://raw.githubusercontent.com/bgd-labs/aave-address-book/main/src/AaveV3Ethereum.sol. Note: Read-oriented helper contract for reserve and user market data.\n- AAVE Token (Ethereum): `0x7Fc66500c84A76Ad7E9C93437bFc5Ac33E2DDaE9`. Source: https://etherscan.io/token/0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9. Note: Governance token commonly used as the protocol's public market identifier.\n\n### Data Sources\n- Aave Official Website: https://aave.com/ (Official project overview). Relevance: Best source for positioning, product framing, and official product navigation.\n- Aave Help Center: https://aave.com/help (Official educational and product documentation). Relevance: Useful for stable explanations of borrowing, governance, GHO, and ecosystem mechanics.\n- Aave Security Page: https://aave.com/security (Official security and audit aggregation). Relevance: Provides a canonical security landing page for audits, bug bounty references, and security posture review.\n- Aave Governance Forum: https://governance.aave.com/ (Public governance discussion archive). Relevance: Useful for proposal history, delegate behavior, and parameter change context.\n- DefiLlama Aave Protocol Page: https://defillama.com/protocol/aave (Third-party protocol analytics). Relevance: Convenient public source for TVL, borrowed value, market cap, and chain footprint snapshots.\n- DefiLlama Fees Summary for Aave: https://api.llama.fi/summary/fees/aave?dataType=dailyFees (Third-party fee and revenue snapshot API). Relevance: Useful for runtime-refreshable fee and revenue metrics.\n- DefiLlama Governance Page for Aave: https://defillama.com/governance/aave (Public governance analytics). Relevance: Useful for proposal count, delegate visibility, and governance activity snapshots.\n- Aave Address Book: https://github.com/bgd-labs/aave-address-book (Officially maintained contract address repository). Relevance: Best public reference for canonical contract addresses across deployments.\n- Immunefi Aave Bug Bounty Page: https://immunefi.com/bug-bounty/aave/information/ (Public bounty program listing). Relevance: Helpful for independent confirmation that a live security bounty exists.\n\n### Key Metrics\n- Protocol TVL: 12483665814 USD (as of 2026-06-04; source: https://api.llama.fi/protocol/aave)\n- Borrowed Value: 10139664824 USD (as of 2026-06-04; source: https://api.llama.fi/protocol/aave)\n- AAVE Market Capitalization: 1088531938.36 USD (as of 2026-06-04; source: https://api.llama.fi/protocol/aave)\n- Protocol Fees (24h): 1652381 USD (as of 2026-06-04; source: https://api.llama.fi/summary/fees/aave?dataType=dailyFees)\n- Protocol Fees (30d): 50458994 USD (as of 2026-06-04; source: https://api.llama.fi/summary/fees/aave?dataType=dailyFees)\n- Governance Proposals: 812 (as of 2026-06-04; source: https://defillama.com/governance/aave)\n\n## 6. Risk Scoring\n- protocol_fundamentals: score 4, weight 0.2, weighted score 0.8. Reason: Aave has a clear value proposition, strong category fit, and a mature product surface for lending, borrowing, and ecosystem expansion.\n- onchain_activity: score 4, weight 0.2, weighted score 0.8. Reason: Public analytics show large TVL, large borrowed balances, and ongoing fee generation, although the final report should refresh these values at runtime.\n- smart_contract_and_technical_risk: score 3, weight 0.2, weighted score 0.6. Reason: Security evidence is strong, but a large multichain code and oracle surface keeps technical risk meaningfully above zero.\n- token_and_liquidity_risk: score 3, weight 0.15, weighted score 0.45. Reason: AAVE token volatility, GHO-related ecosystem dependence, and safety-module style backstop mechanics create moderate risk for treasury-oriented exposure.\n- governance_risk: score 3, weight 0.15, weighted score 0.45. Reason: Governance is active and public, but guardian, steward, and delegation structures introduce some concentration and execution risk.\n- transparency_and_evidence_quality: score 4, weight 0.1, weighted score 0.4. Reason: Aave has strong public evidence quality across docs, security materials, governance venues, and analytics, though dynamic metrics still require timestamped refresh before final hashing.\n- Total weighted score: 3.5\n- Final rating: B\n- Rating explanation: The project is suitable for a strategic watchlist with continued monitoring before deeper treasury action.\n\n## 7. Key Risk Points\n- Smart Contract & Technical Risk | Large multichain smart contract and oracle surface: Aave operates across many deployments and relies on market parameters, liquidation logic, and oracle inputs to remain solvent. The system has strong security processes, but contract upgrades, integrations, or oracle-related failures can still create loss scenarios. Evidence or reasoning: The protocol is publicly security-reviewed and bounty-covered, yet the same public materials show a broad surface area spanning contracts, audits, and ongoing upgrades. More deployments and supported assets increase operational complexity. Source: https://aave.com/security\n- Token & Liquidity Risk | AAVE exposure, GHO dependency, and backstop mechanics: Treasury exposure to Aave can involve AAVE token volatility and ecosystem-specific mechanisms such as GHO and Umbrella. These introduce market, peg, and backstop considerations beyond plain lending TVL. Evidence or reasoning: Aave documents GHO as a native decentralized stablecoin and Umbrella as a deficit coverage system. That broadens the economic surface area that governance and markets must keep stable over time. Source: https://aave.com/help/umbrella/what-is-umbrella\n- Governance Risk | Delegation and guardian power concentration: Aave governance is transparent and active, but emergency guardians, steward roles, and delegated voting mean some decisions and risk changes can be influenced by a smaller operational set than the token holder base alone suggests. Evidence or reasoning: Aave's community and governance documentation explicitly describes guardians, steward roles, and multisig structures. These are useful for safety and fast response, but they also create governance centralization and key-person risk to monitor. Source: https://aave.com/help/governance/what-is-aave-community\n- Market / Competitive Risk | Competition from alternative lending protocols: Aave remains a major lending venue, but treasury observers should compare it with other capital-efficient lending protocols that compete for deposits, borrow demand, and blue-chip collateral flows. Evidence or reasoning: DefiLlama tracks Aave alongside other large lending protocols such as Morpho Blue and SparkLend. Competitive shifts can affect growth, fee generation, and strategic relevance even if Aave remains high quality. Source: https://defillama.com/protocol/aave\n- Regulatory Risk | DeFi lending and stablecoin policy exposure: Aave's combination of lending markets, governance operations, and a native USD-denominated stablecoin means the ecosystem may face evolving scrutiny around stablecoins, frontends, DAO participation, and cross-jurisdiction compliance expectations. Evidence or reasoning: The project publicly documents GHO as a decentralized stablecoin within the Aave ecosystem. That creates a broader regulatory surface than a single-purpose lending interface alone. Source: https://aave.com/docs/ecosystem/gho\n- Transparency / Evidence Quality Risk | Metric fragmentation and runtime refresh requirements: Aave has strong public evidence quality overall, but some important decision metrics come from third-party analytics or dynamic dashboards and should be refreshed at report runtime rather than treated as static constants. Evidence or reasoning: TVL, fees, market cap, and proposal counts are all easy to source publicly, but they naturally change over time and can differ by methodology. A treasury-facing report should lock these values with fresh timestamps before hashing outputs. Source: https://defillama.com/protocol/aave\n\n## 8. Evidence Summary\n- Fact: Aave presents itself as an open-source and non-custodial liquidity protocol. Source: https://aave.com/help/aave-101/introduction-to-aave Used for: Project overview and protocol fundamentals section.\n- Fact: Aave lets users supply assets to earn interest and borrow against collateral. Source: https://aave.com/help/aave-101/introduction-to-aave Used for: Business logic and product explanation.\n- Fact: Aave documents deployments across multiple networks and references testnet access including Sepolia-oriented development workflows. Source: https://aave.com/help/aave-101/accessing-aave Used for: Deployment scope and demo compatibility with Sepolia verification.\n- Fact: Aave governance uses a public community process and governance documentation for proposals, voting, and execution. Source: https://aave.com/help/governance/what-is-aave-governance Used for: Governance model summary.\n- Fact: Aave community documentation publicly lists guardian and steward roles used for governance and protocol operations. Source: https://aave.com/help/governance/what-is-aave-community Used for: Governance risk analysis.\n- Fact: GHO is an Aave ecosystem stablecoin with protocol-level economic relevance to the DAO. Source: https://aave.com/docs/ecosystem/gho Used for: Token utility, ecosystem strategy, and regulatory risk discussion.\n- Fact: Umbrella is described by Aave as a mechanism for deficit coverage and safety support. Source: https://aave.com/help/umbrella/what-is-umbrella Used for: Smart contract, backstop, and token risk analysis.\n- Fact: Aave maintains a public security landing page that aggregates audits and security information. Source: https://aave.com/security Used for: Technical diligence and security posture section.\n- Fact: A live public bug bounty for Aave is listed on Immunefi. Source: https://immunefi.com/bug-bounty/aave/information/ Used for: Independent validation of active security incentives.\n- Fact: DefiLlama publicly tracks Aave protocol TVL, borrowed value, and fees. Source: https://defillama.com/protocol/aave Used for: Onchain activity and market traction evidence.\n- Fact: DefiLlama publicly tracks Aave governance proposal activity. Source: https://defillama.com/governance/aave Used for: Governance activity and operational maturity evidence.\n- Fact: Aave's public address book exposes canonical contract addresses for specific deployments such as Ethereum V3. Source: https://github.com/bgd-labs/aave-address-book Used for: Evidence bundle contract references and reproducible verification.\n\n## 9. Agent Execution Trace\n- Objective: Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.\n- Planned steps:\n- Step 1: Protocol Overview. Goal: Summarize the target protocol, category, users, and high-level value proposition.. Expected output: A concise protocol overview with the target's positioning and intended treasury relevance.\n- Step 2: Public Evidence Collection. Goal: Collect verifiable public sources, contract references, and time-sensitive metrics.. Expected output: A structured evidence inventory with sources, metrics, and reusable facts.\n- Step 3: Risk Dimension Analysis. Goal: Review protocol, technical, token, governance, market, regulatory, and transparency risks.. Expected output: A risk-dimension narrative grounded in the provided risk points and evidence.\n- Step 4: Risk Scoring. Goal: Convert structured scoring inputs into weighted dimensions and a final letter rating.. Expected output: A deterministic weighted scorecard with rating explanation.\n- Step 5: Report Generation. Goal: Assemble an English due-diligence report using only the approved local inputs and computed score.. Expected output: A final markdown report suitable for demo review and local hashing.\n- Step 6: Self Review and Evidence Packaging. Goal: Check report completeness, package tool outputs, and prepare local proof payload fields.. Expected output: A self-review checklist, evidence bundle, and proof payload ready for later onchain submission.\n\n## 10. Payment and Proof\n- Payment status: success\n- Agent Wallet: 0x7b6a8d50a409ce4d51199163beadbf2d580693f0\n- Receiver: 0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A\n- Amount: 0.001\n- Token: SepoliaETH\n- Chain: Sepolia\n- Payment TxHash: 0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47\n- Payment Type: cobo_agentic_wallet\n## 11. Final Recommendation\n- Rating: B\n- Recommendation: Suitable for strategic watchlist with monitoring.\n- Demo angle: Frame the report as a strategic watchlist assessment for a DAO treasury: strong protocol fundamentals and evidence quality, balanced against governance concentration, technical complexity, and market/regulatory risks.\n\n## 12. Disclaimer\nThis report is a deterministic local demo artifact generated from the provided structured inputs only. It is suitable for workflow demonstration and internal review, but it is not legal, accounting, or investment advice.\n- Known limitations:\n- TVL, borrowed value, fees, market cap, and governance counts are time-sensitive and should be refreshed before producing final report hashes.\n- The contract list in this demo packet focuses on the Ethereum V3 market and does not enumerate every deployment on every supported network.\n- Some public Aave pages are educational or marketing-oriented, so quantitative claims should be cross-checked against onchain or analytics sources in production.\n- This demo packet is suitable for Agent input preparation, not for final legal, accounting, or investment approval.\n", "canonicalEvidence": "{\"agent_plan\":{\"client_type\":\"DAO\",\"long_horizon_features\":[\"task decomposition\",\"multi-step execution\",\"risk scoring\",\"self-review\",\"evidence bundle generation\",\"hash-verifiable delivery\"],\"objective\":\"Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.\",\"plan\":[{\"expected_output\":\"A concise protocol overview with the target's positioning and intended treasury relevance.\",\"goal\":\"Summarize the target protocol, category, users, and high-level value proposition.\",\"input_fields\":[\"project_name\",\"category\",\"short_description\",\"target_users\"],\"name\":\"Protocol Overview\",\"step\":1},{\"expected_output\":\"A structured evidence inventory with sources, metrics, and reusable facts.\",\"goal\":\"Collect verifiable public sources, contract references, and time-sensitive metrics.\",\"input_fields\":[\"onchain_and_public_evidence\",\"evidence_summary\"],\"name\":\"Public Evidence Collection\",\"step\":2},{\"expected_output\":\"A risk-dimension narrative grounded in the provided risk points and evidence.\",\"goal\":\"Review protocol, technical, token, governance, market, regulatory, and transparency risks.\",\"input_fields\":[\"risk_points\",\"protocol_mechanism\",\"demo_notes\"],\"name\":\"Risk Dimension Analysis\",\"step\":3},{\"expected_output\":\"A deterministic weighted scorecard with rating explanation.\",\"goal\":\"Convert structured scoring inputs into weighted dimensions and a final letter rating.\",\"input_fields\":[\"suggested_risk_scoring_inputs\"],\"name\":\"Risk Scoring\",\"step\":4},{\"expected_output\":\"A final markdown report suitable for demo review and local hashing.\",\"goal\":\"Assemble an English due-diligence report using only the approved local inputs and computed score.\",\"input_fields\":[\"task_input\",\"project_data\",\"research_plan\",\"risk_scoring_result\"],\"name\":\"Report Generation\",\"step\":5},{\"expected_output\":\"A self-review checklist, evidence bundle, and proof payload ready for later onchain submission.\",\"goal\":\"Check report completeness, package tool outputs, and prepare local proof payload fields.\",\"input_fields\":[\"final_report\",\"risk_scoring_result\",\"evidence_summary\",\"risk_points\"],\"name\":\"Self Review and Evidence Packaging\",\"step\":6}],\"research_target\":\"Aave\",\"task_id\":\"task_001\"},\"data_summary\":{\"evidence_summary_count\":12,\"key_metric_count\":6,\"project_name\":\"Aave\",\"risk_point_count\":6,\"source_count\":9},\"final_output\":{\"report_file\":\"backend/outputs/final_report.md\",\"risk_rating\":\"B\",\"total_weighted_score\":3.5},\"payment_log\":{\"agent_wallet\":\"0x7b6a8d50a409ce4d51199163beadbf2d580693f0\",\"amount\":\"0.001\",\"budget_limit\":\"5 test USDC equivalent\",\"chain\":\"Sepolia\",\"payment_type\":\"cobo_agentic_wallet\",\"receiver\":\"0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A\",\"single_payment_limit\":\"0.002 ETH\",\"status\":\"success\",\"timestamp\":\"2026-06-04T09:33:54.215Z\",\"token\":\"SepoliaETH\",\"tx_hash\":\"0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47\",\"wallet_id\":\"4dd1e771-c5eb-4639-86e5-d9ac485e6aee\",\"whitelist_checked\":true},\"self_review\":{\"checks\":[{\"item\":\"report_contains_executive_summary\",\"passed\":true},{\"item\":\"report_contains_risk_scoring\",\"passed\":true},{\"item\":\"report_contains_key_risk_points\",\"passed\":true},{\"item\":\"report_contains_evidence_summary\",\"passed\":true},{\"item\":\"report_contains_payment_and_proof_placeholder\",\"passed\":true},{\"item\":\"report_contains_final_recommendation\",\"passed\":true},{\"item\":\"risk_points_count_at_least_6\",\"passed\":true},{\"item\":\"evidence_summary_count_at_least_8\",\"passed\":true}],\"final_check\":\"All required demo report sections and minimum evidence thresholds are present.\",\"missing_items\":[],\"revision_required\":false},\"task_id\":\"task_001\",\"tool_calls\":[{\"output_summary\":\"Loaded structured Aave project data.\",\"status\":\"success\",\"tool\":\"local_project_data_reader\"},{\"output_summary\":\"Generated six-step research plan.\",\"status\":\"success\",\"tool\":\"local_planner\"},{\"output_summary\":\"Generated weighted risk score and rating.\",\"status\":\"success\",\"tool\":\"risk_scoring_module\"},{\"output_summary\":\"Generated final due-diligence report.\",\"status\":\"success\",\"tool\":\"report_generator\"}],\"user_task\":{\"budget\":\"5 test USDC\",\"client_type\":\"DAO\",\"delivery_requirement\":\"Generate a due-diligence report with risk score, evidence summary, payment proof placeholder, and final recommendation.\",\"research_goal\":\"Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.\",\"research_target\":\"Aave\",\"task_id\":\"task_001\",\"verification_requirement\":\"The final report and evidence bundle should be hash-verifiable on Sepolia.\"}}", "canonicalPayment": "{\"agent_wallet\":\"0x7b6a8d50a409ce4d51199163beadbf2d580693f0\",\"amount\":\"0.001\",\"budget_limit\":\"5 test USDC equivalent\",\"chain\":\"Sepolia\",\"payment_type\":\"cobo_agentic_wallet\",\"receiver\":\"0x049a4e6913e3fdBcAa76e26bbA46E935c4c5248A\",\"single_payment_limit\":\"0.002 ETH\",\"status\":\"success\",\"timestamp\":\"2026-06-04T09:33:54.215Z\",\"token\":\"SepoliaETH\",\"tx_hash\":\"0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47\",\"wallet_id\":\"4dd1e771-c5eb-4639-86e5-d9ac485e6aee\",\"whitelist_checked\":true}", "dataSummary": {"project_name": "Aave", "source_count": 9, "key_metric_count": 6, "risk_point_count": 6, "evidence_summary_count": 12}, "finalOutput": {"report_file": "backend/outputs/final_report.md", "risk_rating": "B", "total_weighted_score": 3.5}, "warning": "Online Sepolia verification not executed. Hardhat runtime is not installed in this project directory.", "overallStatus": "PASS_WITH_WARNINGS", "tamperedReportHash": "0x1400d483cac2afefe9711fb07afbb2e749ab3e839b4a401a16b32393a2827719"}</script>
+
+  <script>
+    const data = JSON.parse(document.getElementById("proofdesk-data").textContent);
+    const originalReport = data.reportText;
+
+    function normalizeText(text) {
+      const normalized = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+      const trimmedLines = normalized.split("\n").map((line) => line.replace(/\s+$/g, ""));
+      return trimmedLines.join("\n").trim();
+    }
+
+    async function sha256Hex(text) {
+      const bytes = new TextEncoder().encode(text);
+      const buffer = await crypto.subtle.digest("SHA-256", bytes);
+      const hex = Array.from(new Uint8Array(buffer))
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
+      return `0x${hex}`;
+    }
+
+    function shortHash(hash) {
+      return `${hash.slice(0, 10)}...${hash.slice(-8)}`;
+    }
+
+    function setChip(element, kind, text) {
+      element.className = `status-chip ${kind}`;
+      element.textContent = text;
+    }
+
+    function etherscanAddress(address) {
+      return `https://sepolia.etherscan.io/address/${address}`;
+    }
+
+    function fillStaticContent() {
+      document.getElementById("taskIdValue").textContent = data.payload.taskId;
+      document.getElementById("researchTargetValue").textContent = `${data.payload.researchTarget} · Chain ${data.payload.chain} · Proof ${data.payload.proofStatus}`;
+      document.getElementById("overallStatusValue").textContent = data.overallStatus;
+      document.getElementById("warningValue").textContent = data.warning;
+      document.getElementById("agentWalletValue").textContent = data.payload.agentWallet;
+      document.getElementById("riskScoreValue").textContent = data.payload.riskScore;
+      document.getElementById("originalResultValue").textContent = data.verifyResult.original_report_verification.result ? "True" : "False";
+      document.getElementById("tamperedResultValue").textContent = data.verifyResult.tampered_report_verification.result ? "True" : "False";
+      document.getElementById("evidenceCoverageValue").textContent =
+        `${data.dataSummary.source_count} public sources, ${data.dataSummary.key_metric_count} key metrics, ${data.dataSummary.evidence_summary_count} evidence facts, ${data.dataSummary.risk_point_count} risk points.`;
+      document.getElementById("paymentSummaryValue").textContent =
+        `${data.payment.amount} ${data.payment.token} to ${data.payment.receiver} with CAW wallet budget controls and whitelist checks.`;
+
+      document.getElementById("paymentTxLink").href = `https://sepolia.etherscan.io/tx/${data.payment.tx_hash}`;
+      document.getElementById("paymentTxLabel").textContent = data.payment.tx_hash;
+      document.getElementById("submitProofLink").href = data.receipt.sepoliaExplorerUrl;
+      document.getElementById("submitProofLabel").textContent = data.receipt.submitProofTxHash;
+      document.getElementById("contractLink").href = etherscanAddress(data.deployment.contractAddress);
+      document.getElementById("contractLabel").textContent = data.deployment.contractAddress;
+      document.getElementById("reportFileLink").href = "../current/final_report.md";
+
+      document.getElementById("reportAnchoredHash").textContent = data.payload.reportHash;
+      document.getElementById("evidenceAnchoredHash").textContent = data.payload.evidenceBundleHash;
+      document.getElementById("paymentAnchoredHash").textContent = data.payload.paymentAmountHash;
+      document.getElementById("referenceTamperedHash").textContent = data.tamperedReportHash;
+
+      document.getElementById("reportEditor").value = originalReport;
+    }
+
+    async function verifyArtifacts() {
+      const reportText = document.getElementById("reportEditor").value;
+      const reportHash = await sha256Hex(normalizeText(reportText));
+      const evidenceHash = await sha256Hex(data.canonicalEvidence);
+      const paymentHash = await sha256Hex(data.canonicalPayment);
+
+      document.getElementById("reportComputedHash").textContent = reportHash;
+      document.getElementById("evidenceComputedHash").textContent = evidenceHash;
+      document.getElementById("paymentComputedHash").textContent = paymentHash;
+
+      const reportMatches = reportHash === data.payload.reportHash && reportHash === data.receipt.reportHash;
+      const evidenceMatches = evidenceHash === data.payload.evidenceBundleHash && evidenceHash === data.receipt.evidenceBundleHash;
+      const paymentMatches = paymentHash === data.payload.paymentAmountHash && paymentHash === data.receipt.paymentAmountHash;
+
+      setChip(
+        document.getElementById("reportStatus"),
+        reportMatches ? "status-pass" : "status-fail",
+        reportMatches ? "✓ reportHash aligned" : "✕ reportHash mismatch"
+      );
+      setChip(
+        document.getElementById("evidenceStatus"),
+        evidenceMatches ? "status-pass" : "status-fail",
+        evidenceMatches ? "✓ evidenceBundleHash aligned" : "✕ evidenceBundleHash mismatch"
+      );
+      setChip(
+        document.getElementById("paymentStatus"),
+        paymentMatches ? "status-pass" : "status-fail",
+        paymentMatches ? "✓ paymentAmountHash aligned" : "✕ paymentAmountHash mismatch"
+      );
+
+      const note = reportMatches
+        ? `Original report is intact. Browser-side recomputation matches the saved payload and on-chain receipt hash: ${shortHash(reportHash)}.`
+        : `Current report text has been modified. Local recomputation now produces ${shortHash(reportHash)}, which no longer matches the anchored reportHash ${shortHash(data.payload.reportHash)}.`;
+
+      document.getElementById("verificationNote").textContent =
+        `${note} Evidence bundle and payment summary remain frozen, so they should stay green unless the viewer code itself is changed.`;
+    }
+
+    function injectTamper() {
+      const editor = document.getElementById("reportEditor");
+      editor.value = `${normalizeText(originalReport)}\n\n[demo tamper] Final recommendation manually edited after delivery.`;
+    }
+
+    document.getElementById("verifyButton").addEventListener("click", verifyArtifacts);
+    document.getElementById("resetButton").addEventListener("click", () => {
+      document.getElementById("reportEditor").value = originalReport;
+      verifyArtifacts();
+    });
+    document.getElementById("tamperButton").addEventListener("click", () => {
+      injectTamper();
+      verifyArtifacts();
+    });
+
+    fillStaticContent();
+    verifyArtifacts();
+  </script>
+</body>
+</html>

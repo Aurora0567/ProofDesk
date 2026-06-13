@@ -1,0 +1,150 @@
+{
+  "overall_status": "PASS_WITH_WARNINGS",
+  "checked_directory": "demo/current",
+  "files": {
+    "final_report": "demo/current/final_report.md",
+    "evidence_bundle": "demo/current/evidence_bundle.json",
+    "proof_payload": "demo/current/final_demo_proof_payload.json",
+    "deployment_info": "demo/current/sepolia_deployment.json",
+    "payment_receipt": "demo/current/payment_summary_caw.json",
+    "submit_proof_receipt": "demo/current/final_demo_onchain_receipt.json",
+    "verify_result": "demo/current/verify_result.json"
+  },
+  "checks": [
+    {
+      "name": "demo_current_exists",
+      "status": "PASS",
+      "details": "Found final demo directory at demo/current."
+    },
+    {
+      "name": "core_files_present",
+      "status": "PASS",
+      "details": "Found final report, evidence bundle, and proof payload (including equivalent final demo payload naming)."
+    },
+    {
+      "name": "payload_required_fields",
+      "status": "PASS",
+      "details": "Payload contains all required fields."
+    },
+    {
+      "name": "agent_wallet_is_real_address",
+      "status": "PASS",
+      "details": "Payload agentWallet is a real EVM address: 0x7b6a8d50a409ce4d51199163beadbf2d580693f0"
+    },
+    {
+      "name": "payload_chain_is_sepolia",
+      "status": "PASS",
+      "details": "Payload chain is Sepolia."
+    },
+    {
+      "name": "payload_proof_status",
+      "status": "PASS",
+      "details": "Payload proofStatus is present: verified"
+    },
+    {
+      "name": "payload_hash_format",
+      "status": "PASS",
+      "details": "All payload hashes use 0x + 64 hex format."
+    },
+    {
+      "name": "payment_hash_source_confirmed",
+      "status": "PASS",
+      "details": "payment_summary_caw.json and evidence_bundle.payment_log produce the same paymentAmountHash."
+    },
+    {
+      "name": "reportHash_matches_payload",
+      "status": "PASS",
+      "details": "Recomputed reportHash matches payload."
+    },
+    {
+      "name": "reportHash_matches_receipt",
+      "status": "PASS",
+      "details": "Recomputed reportHash matches on-chain receipt."
+    },
+    {
+      "name": "evidenceBundleHash_matches_payload",
+      "status": "PASS",
+      "details": "Recomputed evidenceBundleHash matches payload."
+    },
+    {
+      "name": "evidenceBundleHash_matches_receipt",
+      "status": "PASS",
+      "details": "Recomputed evidenceBundleHash matches on-chain receipt."
+    },
+    {
+      "name": "paymentAmountHash_matches_payload",
+      "status": "PASS",
+      "details": "Recomputed paymentAmountHash matches payload."
+    },
+    {
+      "name": "paymentAmountHash_matches_receipt",
+      "status": "PASS",
+      "details": "Recomputed paymentAmountHash matches on-chain receipt."
+    },
+    {
+      "name": "contract_address_present",
+      "status": "PASS",
+      "details": "Detected Sepolia contract address: 0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1"
+    },
+    {
+      "name": "wallet_consistency",
+      "status": "PASS",
+      "details": "CAW payment wallet, proof payload agentWallet, and submitProof agentWallet are consistent."
+    },
+    {
+      "name": "verify_original_true",
+      "status": "PASS",
+      "details": "submitProof receipt records verifyResult=true for the original report hash."
+    },
+    {
+      "name": "tampered_hash_differs",
+      "status": "PASS",
+      "details": "Tampered report hash differs from the original report hash."
+    },
+    {
+      "name": "online_verification_executed",
+      "status": "WARNING",
+      "details": "Online Sepolia verification not executed. Hardhat runtime is not installed in this project directory."
+    },
+    {
+      "name": "documented_tampered_verify_false",
+      "status": "PASS",
+      "details": "docs/blockchain-proof.md records verify modified = false."
+    },
+    {
+      "name": "sensitive_file_scan",
+      "status": "PASS",
+      "details": "No .env, key, mnemonic, or secret-like files were detected."
+    }
+  ],
+  "computed_hashes": {
+    "reportHash": "0x6bdc8a2ee8a55287c011c2c214d1863156671ea4f67800b7c15cd41ba880281b",
+    "evidenceBundleHash": "0x796adeea239ac0aedccb0f68bb0a41af5ba69f7de951b746a1d25e5e5c9bec40",
+    "paymentAmountHash": "0x9365ec2179b8da3aedf6ad6915d85ddea5601e0e719de20d733f5a591cc513c1",
+    "tamperedReportHash": "0x1400d483cac2afefe9711fb07afbb2e749ab3e839b4a401a16b32393a2827719"
+  },
+  "payload_hashes": {
+    "reportHash": "0x6bdc8a2ee8a55287c011c2c214d1863156671ea4f67800b7c15cd41ba880281b",
+    "evidenceBundleHash": "0x796adeea239ac0aedccb0f68bb0a41af5ba69f7de951b746a1d25e5e5c9bec40",
+    "paymentAmountHash": "0x9365ec2179b8da3aedf6ad6915d85ddea5601e0e719de20d733f5a591cc513c1"
+  },
+  "receipt_hashes": {
+    "reportHash": "0x6bdc8a2ee8a55287c011c2c214d1863156671ea4f67800b7c15cd41ba880281b",
+    "evidenceBundleHash": "0x796adeea239ac0aedccb0f68bb0a41af5ba69f7de951b746a1d25e5e5c9bec40",
+    "paymentAmountHash": "0x9365ec2179b8da3aedf6ad6915d85ddea5601e0e719de20d733f5a591cc513c1"
+  },
+  "context": {
+    "contractAddress": "0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1",
+    "submitProofTxHash": "0xf5c2b954d5e0d8ca4809b5ffa938836c1d5a3e90d46279ce3bcd87338e6b5a96",
+    "paymentTxHash": "0x95a23eaa960634623bc597d8ba892b41a0f26c967cd51b7542f8f8ee23b7fe47",
+    "agentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+    "taskId": "task_001_caw_wallet_submit",
+    "payment_hash_source": "evidence_bundle.payment_log",
+    "verify_original_result": true,
+    "verify_tampered_result": "false"
+  },
+  "warnings": [
+    "Online Sepolia verification not executed. Hardhat runtime is not installed in this project directory."
+  ],
+  "errors": []
+}

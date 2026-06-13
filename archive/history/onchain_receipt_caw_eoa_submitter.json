@@ -1,0 +1,16 @@
+{
+  "taskId": "task_001_caw",
+  "taskIdBytes32": "0x0f1bd34622d56b68d99a2d087a04262fd20ead91987fd48af2cbb6c77f9ff5c2",
+  "contractAddress": "0x0A6224b134B987f10b23dE16CfD49ca9b49D82a1",
+  "agentWallet": "0x8618a2C2D2b6715Cb71b9593BfEAf40582ace0f9",
+  "paymentAgentWallet": "0x7b6a8d50a409ce4d51199163beadbf2d580693f0",
+  "submitProofTxHash": "0xb9d311df7be2232768ee90a49b95188b345b51abd0ae5791e52c6bd7cedbd086",
+  "sepoliaExplorerUrl": "https://sepolia.etherscan.io/tx/0xb9d311df7be2232768ee90a49b95188b345b51abd0ae5791e52c6bd7cedbd086",
+  "reportHash": "0x6bdc8a2ee8a55287c011c2c214d1863156671ea4f67800b7c15cd41ba880281b",
+  "evidenceBundleHash": "0x796adeea239ac0aedccb0f68bb0a41af5ba69f7de951b746a1d25e5e5c9bec40",
+  "paymentAmountHash": "0x9365ec2179b8da3aedf6ad6915d85ddea5601e0e719de20d733f5a591cc513c1",
+  "verifyResult": true,
+  "submittedAt": "2026-06-04T09:34:49.257Z",
+  "sourcePayload": "/Users/gian/Documents/黑客松/backend/outputs/final_proof_payload.json",
+  "submitMode": "final"
+}

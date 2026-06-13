@@ -1,0 +1,9 @@
+{
+  "task_id": "task_001",
+  "client_type": "DAO",
+  "research_target": "Aave",
+  "research_goal": "Evaluate whether Aave is suitable for DAO treasury exposure or strategic watchlist.",
+  "budget": "5 test USDC",
+  "delivery_requirement": "Generate a due-diligence report with risk score, evidence summary, payment proof placeholder, and final recommendation.",
+  "verification_requirement": "The final report and evidence bundle should be hash-verifiable on Sepolia."
+}
